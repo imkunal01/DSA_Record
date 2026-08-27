@@ -1,55 +1,27 @@
 #include <iostream>
 #include<string>
 #include<algorithm>
+#include<stack>
+#include<queue>
+#include<vector>
 using namespace std;
-class Node{
-public:
-    int data;
-    Node* next;
-    Node(int d){
-        data = d;
-        next = NULL;
-    }
-};
-class Stack{
-    Node* top;
-    int size; // actual size of stack
-public:
-    Stack(){
-        top = NULL;
-        size = 0;
-    }
-    void push(int data){
-        Node* temp = new Node(data);
-        if(temp == NULL){
-            return;
+int StringManipulation(vector<string>v){
+    stack<string>st;
+    for(int i = 0;i<v.size();i++){
+        if((st.empty())){
+            st.push(v[i]);
         }
+        else if(st.top() == v[i]){
+           st.pop();  
+        }  
         else{
-            temp->next = top;
-            top = temp;
-            size++;
-            cout<<data<<" ";
+            st.push(v[i]);
         }
     }
-    void pop(){
-        if(top == NULL ){
-            return;
-        }
-        else{
-        Node* temp = top;
-        top = top->next;
-        delete temp;
-        size--;
-        }
-    }
-};
+    return st.size();
+}
 int main() {
-    Stack s;
-    s.push(5);
-    s.push(4);
-    s.push(3);
-    s.push(2);
-    s.push(1);
-    s.pop();
+    vector<string> v = {"as", "da", "fa", "ad"};
+    cout<<StringManipulation(v);
     return 0;
 }
